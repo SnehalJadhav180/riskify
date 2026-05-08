@@ -11,7 +11,8 @@ import RiskPieChart from '../components/dashboard/RiskPieChart';
 import AlertsTable from '../components/dashboard/AlertsTable';
 import SegmentsChart from '../components/dashboard/SegmentsChart';
 import UploadTab from '../components/dashboard/UploadTab';
-
+import { useDashboardActions } from '../hooks/useDashboardActions';
+import { useAnalytics } from '../hooks/useAnalytics';
 // ─────────────────────────────────────────────
 // KPI CARD
 // ─────────────────────────────────────────────

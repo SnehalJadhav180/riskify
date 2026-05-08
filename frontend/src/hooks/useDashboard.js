@@ -1,54 +1,68 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { dashboardAPI, alertsAPI, riskAPI } from '../services/api';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+
+const API = 'http://localhost:5000/api';
 
 export function useDashboard() {
-  return useQuery({
-    queryKey: ['dashboard'],
-    queryFn:  () => dashboardAPI.stats().then(r => r.data),
-    refetchInterval: 30000,
-    staleTime: 10000,
-    retry: 1,
-  });
+  const [data, setData] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    axios
+      .get(`${API}/analytics`)
+      .then((res) => {
+        setData(res.data || {});
+      })
+      .catch(() => {
+        setData({});
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }, []);
+
+  return { data, isLoading };
 }
 
-export function useAlerts(params = {}) {
-  return useQuery({
-    queryKey: ['alerts', params],
-    queryFn:  () => alertsAPI.list(params).then(r => r.data),
-    refetchInterval: 15000,
-    retry: 1,
-  });
-}
+export function useAlerts() {
+  const [data, setData] = useState([]);
 
-export function useResolveAlert() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (id) => alertsAPI.resolve(id).then(r => r.data),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['alerts'] });
-      qc.invalidateQueries({ queryKey: ['dashboard'] });
-    },
-  });
+  useEffect(() => {
+    axios
+      .get(`${API}/alerts`)
+      .then((res) => {
+        setData(res.data || []);
+      })
+      .catch(() => {
+        setData([]);
+      });
+  }, []);
+
+  return { data };
 }
 
 export function useScoreAll() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: () => riskAPI.scoreAll().then(r => r.data),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['dashboard'] });
-      qc.invalidateQueries({ queryKey: ['alerts'] });
-    },
-  });
+  const mutate = async () => {
+    try {
+      await axios.post(`${API}/analysis/score-all`);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  return { mutate };
 }
 
-export function useScoreCustomer() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (id) => riskAPI.scoreCustomer(id).then(r => r.data),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['dashboard'] });
-      qc.invalidateQueries({ queryKey: ['alerts'] });
-    },
-  });
+export function useResolveAlert() {
+  const mutate = async (id) => {
+    try {
+      console.log('Resolving alert:', id);
+      return true;
+    } catch (err) {
+      console.error(err);
+      return false;
+    }
+  };
+
+  return { mutate };
 }

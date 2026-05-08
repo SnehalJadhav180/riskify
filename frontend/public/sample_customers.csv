@@ -1,8 +1,11 @@
-name,email,country,failed_payments,chargebacks,transaction_amount,account_age_days,login_attempts
-Scam Corp,fake@spam.com,RU,6,5,150000,12,20
-Safe Retail,hello@gmail.com,US,0,0,1200,800,1
-TechNova,finance@technova.io,GB,2,1,25000,180,4
-Dark Finance,fraud@tempmail.com,IR,8,6,300000,7,24
-CloudSync,support@cloudsync.ai,CA,1,0,7000,540,2
-QuickLoans,spam@fakebank.com,KP,5,4,90000,15,16
-BrightSoft,admin@brightsoft.com,DE,0,0,4000,900,1
+age,annual_income,debt_amount,credit_score,num_late_payments,employment_years,loan_amount
+25,25000,45000,580,5,1,15000
+35,85000,10000,720,0,8,5000
+28,32000,38000,610,3,2,12000
+45,120000,5000,800,0,15,0
+22,18000,25000,480,8,0,8000
+50,95000,15000,760,1,20,10000
+31,42000,55000,550,6,3,20000
+40,72000,8000,700,0,12,3000
+27,28000,41000,570,4,2,14000
+55,150000,0,850,0,25,0

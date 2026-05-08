@@ -16,6 +16,11 @@ import BlogPage         from './pages/BlogPage';
 import AboutPage        from './pages/AboutPage';
 import ContactPage      from './pages/ContactPage';
 import ReportsPage from './pages/ReportsPage';
+import { AuthProvider } from './context/AuthContext';
+// ...
+<AuthProvider>
+  <App />
+</AuthProvider>
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 10000 } },
 });

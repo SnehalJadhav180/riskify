@@ -1,59 +1,94 @@
 import axios from 'axios';
-import { useAuthStore } from '../store/authStore';
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://localhost:4000/api' });
-
-api.interceptors.request.use(config => {
-  const token = useAuthStore.getState().token;
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
+const API = axios.create({
+  baseURL: 'http://localhost:5000/api',
+  withCredentials: true,
 });
 
-api.interceptors.response.use(
-  r => r,
-  err => {
-    if (err.response?.status === 401) useAuthStore.getState().logout();
-    return Promise.reject(err);
-  }
-);
-
 export const authAPI = {
-  login:  (data) => api.post('/auth/login', data),
-  signup: (data) => api.post('/auth/signup', data),
-  me:     ()     => api.get('/auth/me'),
+  login: async (data) => API.post('/auth/login', data),
+  signup: async (data) => API.post('/auth/signup', data),
+  logout: async () => API.post('/auth/logout'),
 };
 
-export const dashboardAPI = {
-  stats: () => api.get('/dashboard/stats'),
+export const login = async (data) => {
+  return authAPI.login(data);
+};
+
+export const signup = async (data) => {
+  return authAPI.signup(data);
+};
+
+export const logout = async () => {
+  return authAPI.logout();
+};
+
+export const getMe = async () => {
+  return API.get('/auth/me');
+};
+
+
+export const mlAPI = {
+  uploadCSV: async (formData) =>
+    API.post('/analysis/upload', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    }),
+
+  startAnalysis: async () =>
+    API.post('/analysis/start'),
+
+  scoreAll: async () =>
+    API.post('/analysis/score-all'),
 };
 
 export const customersAPI = {
-  list:       ()             => api.get('/customers'),
-  create:     (data)         => api.post('/customers', data),
-  get:        (id)           => api.get(`/customers/${id}`),
-  bulkImport: (customers)    => api.post('/customers/bulk-import', { customers }),
-  uploadCSV:  (formData)     => api.post('/customers/upload-csv', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  }),
+  getAll: async () => API.get('/customers'),
+
+  uploadCustomers: async (formData) =>
+    API.post('/customers/upload', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    }),
+};
+
+export const getReports = async () => {
+  return API.get('/reports');
+};
+
+export const scoreAll = async () => {
+  return API.post('/analysis/score-all');
+};
+
+
+export const seedData = async () => {
+  return API.post('/seed');
+};
+
+export const getAnalyticsOverview = async () => {
+  return API.get('/analytics/overview');
+};
+
+export const getAnalyticsTrend = async () => {
+  return API.get('/analytics/trend');
+};
+
+export const getAnalyticsBreakdown = async () => {
+  return API.get('/analytics/breakdown');
 };
 
 export const riskAPI = {
-  scoreCustomer: (id) => api.post(`/risk/${id}/score`),
-  scoreAll:      ()   => api.post('/risk/score-all'),
-  addTransaction: (customerId, data) => api.post(`/risk/${customerId}/transactions`, data),
+  analyzeCustomer: async (data) =>
+    API.post('/analysis/analyze', data),
+
+  getRiskOverview: async () =>
+    API.get('/analytics'),
+
+  scoreAll: async () =>
+    API.post('/analysis/score-all'),
 };
 
-export const alertsAPI = {
-  list:    (params) => api.get('/alerts', { params }),
-  resolve: (id)     => api.patch(`/alerts/${id}/resolve`),
-};
 
-export default api;
-// ADD THIS at the bottom of your existing api.js
-
-export const mlAPI = {
-  analyzeCSV: (formData) => api.post('/analysis/upload', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-    timeout: 120000,
-  }),
-};
+export default API;

@@ -15,12 +15,15 @@ app.use(express.json());
 app.use(morgan('dev'));
 
 // Routes
-app.use('/api/auth', require('./routes/authRoutes'));
-app.use('/api/customers', require('./routes/customerRoutes'));
-app.use('/api/risk', require('./routes/riskRoutes'));
-app.use('/api/alerts', require('./routes/alertRoutes'));
-app.use('/api/dashboard', require('./routes/dashboardRoutes'));
-app.use('/api/risk', riskRoutes);
+
+app.use('/api/auth', require('./src/routes/auth'));
+app.use('/api/analysis', require('./src/routes/analysis'));
+app.use('/api/reports', require('./src/routes/reports'));
+app.use('/api/analytics', require('./src/routes/analytics'));
+app.use('/api/alerts', require('./src/routes/alerts'));
+app.use('/api/segments', require('./src/routes/segments'));
+app.use('/api/seed', require('./src/routes/seed'));
+
 // Init DB schema
 async function initDB() {
   const sql = fs.readFileSync(path.join(__dirname, 'models/schema.sql'), 'utf8');
