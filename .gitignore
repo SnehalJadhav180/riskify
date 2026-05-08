@@ -1,0 +1,9 @@
+node_modules/
+venv/
+ml-service/venv/
+__pycache__/
+.env
+models/
+dist/
+build/
+*.pyc

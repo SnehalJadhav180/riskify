@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f7fb;
+  --card: rgba(255,255,255,0.7);
+  --border: rgba(255,255,255,0.45);
+  --text: #0f172a;
+  --muted: rgba(15,23,42,0.55);
+  --primary: #6C63FF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(108,99,255,0.22), transparent 30%),
+    radial-gradient(circle at top right, rgba(255,119,198,0.22), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(255,153,0,0.15), transparent 30%),
+    #f6f7fb;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+}
+
+* {
+  border-color: rgba(255,255,255,0.35);
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow:
+    0 10px 40px rgba(15,23,42,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(108,99,255,0.45),
+    rgba(255,119,198,0.3),
+    rgba(255,153,0,0.25)
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.glow-button {
+  box-shadow:
+    0 10px 30px rgba(108,99,255,0.25),
+    0 4px 10px rgba(108,99,255,0.18);
+}
+
+.soft-text {
+  color: rgba(15,23,42,0.55);
+}
